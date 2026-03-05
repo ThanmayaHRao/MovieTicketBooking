@@ -18,7 +18,7 @@ function AdminTheatres() {
   const autocompleteRef = useRef(null);
 
   const { isLoaded } = useLoadScript({
-    googleMapsApiKey: "AIzaSyDduNjXCjb_OrfXD60eXUylp0RCz-ar8rE",
+    googleMapsApiKey: "",
     libraries
   });
 
