@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import API from "../api/axiosConfig";
 
 function AdminShows() {
 
@@ -15,40 +15,48 @@ function AdminShows() {
 
   const [editingId, setEditingId] = useState(null);
 
-  // Fetch Movies
+  // FETCH MOVIES
   const fetchMovies = () => {
-    axios.get("http://localhost:8080/movies")
+
+    API.get("/movies")
       .then(res => setMovies(res.data))
       .catch(err => console.error(err));
+
   };
 
-  // Fetch Theatres
+  // FETCH THEATRES
   const fetchTheatres = () => {
-    axios.get("http://localhost:8080/theatres")
+
+    API.get("/theatres")
       .then(res => setTheatres(res.data))
       .catch(err => console.error(err));
+
   };
 
-  // Fetch Shows
+  // FETCH SHOWS
   const fetchShows = () => {
-    axios.get("http://localhost:8080/shows")
+
+    API.get("/shows")
       .then(res => setShows(res.data))
       .catch(err => console.error(err));
+
   };
 
   useEffect(() => {
+
     fetchMovies();
     fetchTheatres();
     fetchShows();
+
   }, []);
 
   // CREATE SHOW
   const createShow = () => {
 
-    axios.post("http://localhost:8080/shows", {
+    API.post("/shows", {
       movieId: Number(movieId),
       theatreId: Number(theatreId),
-      showTime: showTime,
+      showTime,
       ticketPrice: Number(ticketPrice),
       availableSeats: Number(availableSeats)
     })
@@ -69,10 +77,8 @@ function AdminShows() {
   // DELETE SHOW
   const deleteShow = (id) => {
 
-    axios.delete(`http://localhost:8080/shows/${id}`)
-      .then(() => {
-        fetchShows();
-      });
+    API.delete(`/shows/${id}`)
+      .then(() => fetchShows());
 
   };
 
@@ -92,10 +98,10 @@ function AdminShows() {
   // UPDATE SHOW
   const updateShow = () => {
 
-    axios.put(`http://localhost:8080/shows/${editingId}`, {
+    API.put(`/shows/${editingId}`, {
       movieId: Number(movieId),
       theatreId: Number(theatreId),
-      showTime: showTime,
+      showTime,
       ticketPrice: Number(ticketPrice),
       availableSeats: Number(availableSeats)
     })

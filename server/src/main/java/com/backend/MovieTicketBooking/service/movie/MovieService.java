@@ -6,6 +6,7 @@ import java.util.List;
 
 public interface MovieService {
     MovieDto addMovie(MovieDto movieDto);
+    MovieDto updateMovie(Long id, MovieDto movieDto);
 
     List<MovieDto> getAllMovies();
 

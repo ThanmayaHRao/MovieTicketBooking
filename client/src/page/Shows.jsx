@@ -53,9 +53,9 @@ function Shows() {
 
   return (
 
-    <div className="p-10 bg-white min-h-screen">
+    <div className="p-10 bg-white min-h-screen bg-[url('/availablepage.webp')] bg-cover bg-center">
 
-      <h1 className="text-3xl font-bold mb-8 text-sky-600">
+      <h1 className="text-3xl font-bold mb-8  text-white shadow-lg flex justify-center">
         Available Show Timings
       </h1>
 
@@ -65,7 +65,7 @@ function Shows() {
 
           <div
             key={show.id}
-            className="bg-white shadow-lg rounded-xl p-6 border"
+            className="bg-black opacity-55 text-white shadow-lg rounded-xl p-6 border"
           >
 
             <h2 className="text-xl font-semibold mb-2">
@@ -85,8 +85,8 @@ function Shows() {
             </p>
 
             <button
-              onClick={() => navigate(`/book/${show.id}`)}
-              className="mt-4 bg-sky-500 text-white px-4 py-2 rounded hover:bg-sky-600"
+              onClick={() => navigate(`/book/${show.id}`,{ state: show})}
+              className="mt-4 bg-red-700 text-white px-4 py-2 rounded hover:bg-red-600"
             >
               Book Ticket
             </button>

@@ -105,6 +105,7 @@ public class ShowServiceImpl implements ShowService {
                     dto.setTheatreId(show.getTheatre().getId());
                     dto.setTheatreName(show.getTheatre().getName());
 
+
                     return dto;
 
                 })

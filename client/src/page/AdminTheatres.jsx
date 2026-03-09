@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import axios from "axios";
+import API from "../api/axiosConfig";
 import { useLoadScript, Autocomplete } from "@react-google-maps/api";
 
 const libraries = ["places"];
@@ -18,19 +18,28 @@ function AdminTheatres() {
   const autocompleteRef = useRef(null);
 
   const { isLoaded } = useLoadScript({
-    googleMapsApiKey: "",
+    googleMapsApiKey: "YOUR_GOOGLE_MAPS_API_KEY",
     libraries
   });
 
+  // FETCH THEATRES
   const fetchTheatres = () => {
-    axios.get("http://localhost:8080/theatres")
-      .then(res => setTheatres(res.data));
+
+    API.get("/theatres")
+      .then(res => {
+        setTheatres(res.data);
+      })
+      .catch(err => {
+        console.error(err);
+      });
+
   };
 
   useEffect(() => {
     fetchTheatres();
   }, []);
 
+  // GOOGLE PLACE SELECT
   const handlePlaceSelect = () => {
 
     const place = autocompleteRef.current.getPlace();
@@ -46,15 +55,16 @@ function AdminTheatres() {
 
   };
 
-  // CREATE
+  // CREATE THEATRE
   const saveTheatre = () => {
 
-    axios.post("http://localhost:8080/theatres", {
+    API.post("/theatres", {
       name,
       city,
       latitude,
       longitude
-    }).then(() => {
+    })
+    .then(() => {
 
       fetchTheatres();
 
@@ -63,21 +73,27 @@ function AdminTheatres() {
       setLatitude("");
       setLongitude("");
 
+    })
+    .catch(err => {
+      console.error(err);
     });
 
   };
 
-  // DELETE
+  // DELETE THEATRE
   const deleteTheatre = (id) => {
 
-    axios.delete(`http://localhost:8080/theatres/${id}`)
+    API.delete(`/theatres/${id}`)
       .then(() => {
         fetchTheatres();
+      })
+      .catch(err => {
+        console.error(err);
       });
 
   };
 
-  // EDIT
+  // EDIT THEATRE
   const editTheatre = (theatre) => {
 
     setEditingId(theatre.id);
@@ -89,15 +105,16 @@ function AdminTheatres() {
 
   };
 
-  // UPDATE
+  // UPDATE THEATRE
   const updateTheatre = () => {
 
-    axios.put(`http://localhost:8080/theatres/${editingId}`, {
+    API.put(`/theatres/${editingId}`, {
       name,
       city,
       latitude,
       longitude
-    }).then(() => {
+    })
+    .then(() => {
 
       fetchTheatres();
 
@@ -108,6 +125,9 @@ function AdminTheatres() {
       setLatitude("");
       setLongitude("");
 
+    })
+    .catch(err => {
+      console.error(err);
     });
 
   };
@@ -184,7 +204,7 @@ function AdminTheatres() {
 
       </div>
 
-      {/* LIST */}
+      {/* THEATRE LIST */}
 
       <div className="space-y-4">
 

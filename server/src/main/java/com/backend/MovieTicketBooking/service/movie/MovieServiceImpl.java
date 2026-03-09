@@ -24,6 +24,21 @@ public class MovieServiceImpl implements MovieService {
 
         return modelMapper.map(savedMovie, MovieDto.class);
     }
+    @Override
+    public MovieDto updateMovie(Long id, MovieDto movieDto) {
+
+        Movie movie = movieRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("Movie not found"));
+
+        movie.setTitle(movieDto.getTitle());
+        movie.setGenre(movieDto.getGenre());
+        movie.setLanguage(movieDto.getLanguage());
+        movie.setPosterUrl(movieDto.getPosterUrl()); // ⭐ IMPORTANT
+
+        Movie updatedMovie = movieRepo.save(movie);
+
+        return modelMapper.map(updatedMovie, MovieDto.class);
+    }
 
     @Override
     public List<MovieDto> getAllMovies() {

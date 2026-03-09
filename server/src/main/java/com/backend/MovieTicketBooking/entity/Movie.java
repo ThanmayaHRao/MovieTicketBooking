@@ -3,6 +3,8 @@ package com.backend.MovieTicketBooking.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -22,4 +24,9 @@ public class Movie {
     private String language;
 
     private Integer duration; // minutes
+
+    @Column(name = "poster_url")
+    private String posterUrl;
+
+
 }

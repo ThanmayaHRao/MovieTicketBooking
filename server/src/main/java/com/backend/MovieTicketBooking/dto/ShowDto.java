@@ -19,4 +19,5 @@ public class ShowDto {
     private Double ticketPrice;
     private Integer availableSeats;
 
+
 }

@@ -18,7 +18,6 @@ public class Show {
     private Long id;
 
 
-
     private LocalDateTime showTime;
 
     private Integer availableSeats;
@@ -28,6 +27,7 @@ public class Show {
     @ManyToOne
     @JoinColumn(name = "movie_id")
     private Movie movie;
+
     @ManyToOne
     @JoinColumn(name = "theatre_id")
     private Theatre theatre;

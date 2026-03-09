@@ -7,6 +7,7 @@ function AdminMovies() {
   const [title, setTitle] = useState("");
   const [genre, setGenre] = useState("");
   const [language, setLanguage] = useState("");
+  const [posterUrl, setPosterUrl] = useState(""); // ⭐ NEW STATE
   const [editingId, setEditingId] = useState(null);
 
   const fetchMovies = () => {
@@ -23,7 +24,8 @@ function AdminMovies() {
     const movieData = {
       title,
       genre,
-      language
+      language,
+      posterUrl // ⭐ SEND POSTER URL TO BACKEND
     };
 
     if (editingId) {
@@ -59,6 +61,7 @@ function AdminMovies() {
     setTitle(movie.title);
     setGenre(movie.genre);
     setLanguage(movie.language);
+    setPosterUrl(movie.posterUrl); // ⭐ LOAD POSTER WHEN EDITING
 
   };
 
@@ -68,6 +71,7 @@ function AdminMovies() {
     setTitle("");
     setGenre("");
     setLanguage("");
+    setPosterUrl(""); // ⭐ RESET
 
   };
 
@@ -104,6 +108,15 @@ function AdminMovies() {
           onChange={(e) => setLanguage(e.target.value)}
         />
 
+        {/* ⭐ NEW INPUT FOR POSTER URL */}
+
+        <input
+          className="border p-3 w-full mb-3 rounded"
+          placeholder="Poster Image URL"
+          value={posterUrl}
+          onChange={(e) => setPosterUrl(e.target.value)}
+        />
+
         <button
           onClick={saveMovie}
           className="bg-sky-500 text-white px-6 py-2 rounded"
@@ -124,11 +137,21 @@ function AdminMovies() {
             className="bg-white p-4 rounded shadow flex justify-between items-center"
           >
 
-            <div>
+            <div className="flex items-center gap-4">
 
-              <p className="font-semibold">{movie.title}</p>
-              <p className="text-gray-500">{movie.genre}</p>
-              <p className="text-gray-400 text-sm">{movie.language}</p>
+              {/* ⭐ SHOW POSTER */}
+
+              <img
+                src={movie.posterUrl}
+                alt={movie.title}
+                className="w-16 h-20 object-cover rounded"
+              />
+
+              <div>
+                <p className="font-semibold">{movie.title}</p>
+                <p className="text-gray-500">{movie.genre}</p>
+                <p className="text-gray-400 text-sm">{movie.language}</p>
+              </div>
 
             </div>
 

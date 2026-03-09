@@ -18,4 +18,7 @@ public class MovieDto {
     private String language;
 
     private Integer duration;
+
+    private String posterUrl;
+
 }

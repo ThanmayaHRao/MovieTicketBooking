@@ -19,6 +19,14 @@ public class MovieController {
         return movieService.addMovie(movieDto);
     }
 
+    @PutMapping("/{id}")
+    public MovieDto updateMovie(
+            @PathVariable Long id,
+            @RequestBody MovieDto movieDto
+    ) {
+        return movieService.updateMovie(id, movieDto);
+    }
+
     @GetMapping
     public List<MovieDto> getAllMovies() {
         return movieService.getAllMovies();

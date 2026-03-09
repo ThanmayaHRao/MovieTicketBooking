@@ -1,12 +1,17 @@
 import { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import axios from "axios";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
+import API from "../api/axiosConfig";
 import { FaCheckCircle } from "react-icons/fa";
 
 function BookTicket() {
 
   const { showId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const show = location.state;
+
+  const ticketPrice = show?.ticketPrice || 0;
 
   const [customerName, setCustomerName] = useState("");
   const [seats, setSeats] = useState(1);
@@ -16,6 +21,17 @@ function BookTicket() {
   const [success, setSuccess] = useState(false);
 
   const startPayment = () => {
+
+    if (!customerName) {
+      alert("Please enter customer name");
+      return;
+    }
+
+    if (seats < 1) {
+      alert("Seats must be at least 1");
+      return;
+    }
+
     setPaymentOpen(true);
   };
 
@@ -25,19 +41,28 @@ function BookTicket() {
 
     setTimeout(() => {
 
-      setProcessing(false);
-      setSuccess(true);
-
-      axios.post("http://localhost:8080/bookings", {
+      API.post("/bookings", {
         customerName,
-        showId,
+        showId: Number(showId),
         seats
-      });
+      })
+      .then(() => {
 
-      // redirect after 2 seconds
-      setTimeout(() => {
-        navigate("/booking");
-      }, 2000);
+        setProcessing(false);
+        setSuccess(true);
+
+        setTimeout(() => {
+          navigate("/booking");
+        }, 2000);
+
+      })
+      .catch((err) => {
+
+        console.error(err);
+        setProcessing(false);
+        alert("Booking failed");
+
+      });
 
     }, 2000);
 
@@ -45,17 +70,30 @@ function BookTicket() {
 
   return (
 
-    <div className="min-h-screen flex items-center justify-center bg-white">
+    <div className="min-h-screen flex items-center justify-center bg-[url('/bookigconfirm.jpg')] bg-cover bg-center">
 
-      <div className="p-8 border rounded-xl shadow-lg w-96">
+      <div className="p-8 border rounded-xl shadow-lg w-96 bg-black/60 backdrop-blur">
 
-        <h1 className="text-2xl font-bold mb-6 text-sky-600">
+        <h1 className="text-2xl font-bold mb-6 text-white text-center">
           Book Ticket
         </h1>
+
+        <p className="text-white mb-2">
+          Movie: {show?.movieTitle}
+        </p>
+
+        <p className="text-white mb-2">
+          Theatre: {show?.theatreName}
+        </p>
+
+        <p className="text-white mb-4">
+          Ticket Price: ₹{ticketPrice}
+        </p>
 
         <input
           className="border p-3 w-full mb-4 rounded"
           placeholder="Customer Name"
+          value={customerName}
           onChange={(e) => setCustomerName(e.target.value)}
         />
 
@@ -63,19 +101,18 @@ function BookTicket() {
           type="number"
           className="border p-3 w-full mb-6 rounded"
           placeholder="Seats"
-          onChange={(e) => setSeats(e.target.value)}
+          value={seats}
+          onChange={(e) => setSeats(Number(e.target.value))}
         />
 
         <button
-          className="bg-sky-500 text-white px-6 py-3 rounded w-full hover:bg-sky-600"
+          className="bg-red-800 text-white px-6 py-3 rounded w-full hover:bg-red-600 transition"
           onClick={startPayment}
         >
           Confirm Booking
         </button>
 
       </div>
-
-      {/* Payment Modal */}
 
       {paymentOpen && (
 
@@ -90,10 +127,9 @@ function BookTicket() {
             <div className="p-6 text-center">
 
               {!processing && !success && (
-
                 <>
                   <p className="mb-4">
-                    Pay ₹{seats * 250}
+                    Pay ₹{seats * ticketPrice}
                   </p>
 
                   <button
@@ -142,6 +178,7 @@ function BookTicket() {
     </div>
 
   );
+
 }
 
 export default BookTicket;
